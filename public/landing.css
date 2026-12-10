@@ -38,7 +38,7 @@ body.landing {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.15rem;
-  color: var(--color-primary);
+  color: var(--h-acento, var(--color-primary));
 }
 
 .link-ingresar {
@@ -52,7 +52,7 @@ body.landing {
 }
 
 .link-ingresar:hover {
-  color: var(--color-primary);
+  color: var(--h-acento, var(--color-primary));
   border-color: var(--color-primary);
 }
 
@@ -66,7 +66,7 @@ body.landing {
   height: 108px;
   border: 2px solid var(--color-primary);
   border-radius: 50%;
-  color: var(--color-primary);
+  color: var(--h-acento, var(--color-primary));
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 600;
@@ -277,7 +277,7 @@ body.landing {
 /* ---- Título de categoría dentro del menú ---- */
 .menu-categoria-titulo {
   font-family: var(--font-display);
-  color: var(--color-primary);
+  color: var(--h-acento, var(--color-primary));
   font-size: 1.1rem;
   margin: 20px 0 8px 0;
   padding-bottom: 4px;
@@ -322,7 +322,7 @@ body.landing {
 /* ---- Título de categoría dentro de la galería ---- */
 .galeria-categoria-titulo {
   font-family: var(--font-display);
-  color: var(--color-primary);
+  color: var(--h-acento, var(--color-primary));
   font-size: 1.3rem;
   margin: 32px 0 12px 0;
 }
@@ -498,7 +498,7 @@ body.landing {
 
 .nav-landing a:hover,
 .nav-landing a.activo {
-  color: var(--color-primary);
+  color: var(--h-acento, var(--color-primary));
   border-bottom-color: var(--color-primary);
 }
 
@@ -579,7 +579,7 @@ body.landing {
 }
 
 .tarjeta-nav h3 {
-  color: var(--color-primary);
+  color: var(--h-acento, var(--color-primary));
   margin-bottom: 8px;
 }
 
@@ -615,7 +615,7 @@ body.landing {
 /* ---- Videos de "Nuestros procesos" ---- */
 .proceso-titulo {
   font-family: var(--font-display);
-  color: var(--color-primary);
+  color: var(--h-acento, var(--color-primary));
   font-size: 1.3rem;
   margin-bottom: 12px;
 }

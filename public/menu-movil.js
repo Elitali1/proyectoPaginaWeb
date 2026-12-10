@@ -18,4 +18,23 @@ document.addEventListener('DOMContentLoaded', () => {
       boton.setAttribute('aria-expanded', 'false');
     });
   });
+
+  // Submenú "Más": en celular va siempre abierto dentro del menú hamburguesa; en escritorio es un
+  // desplegable que se cierra al tocar afuera o con Escape (el <details> nativo no lo hace solo)
+  const mas = document.querySelector('.nav-mas');
+  if (mas) {
+    const celular = window.matchMedia('(max-width: 800px)');
+    const acomodar = () => { if (celular.matches) mas.setAttribute('open', ''); else if (!mas.classList.contains('activo')) mas.removeAttribute('open'); };
+    acomodar();
+    celular.addEventListener('change', acomodar);
+    document.addEventListener('click', (evento) => {
+      if (!celular.matches && !mas.contains(evento.target)) mas.removeAttribute('open');
+    });
+    mas.addEventListener('keydown', (evento) => {
+      if (evento.key === 'Escape' && !celular.matches) {
+        mas.removeAttribute('open');
+        mas.querySelector('summary').focus();
+      }
+    });
+  }
 });

@@ -66,12 +66,16 @@ async function cargarGaleria() {
     const respuesta = await fetch(`${API_URL}/productos/publico`);
     const productos = await respuesta.json();
 
-    const conFoto = productos.filter(p => p.imagen);
+    const conFoto = productos.filter(p => p.imagen && !p.es_extra && !/^bebidas?$/i.test(p.categoria_nombre || ''));
 
     if (conFoto.length === 0) {
       contenedor.innerHTML = '';
       return;
     }
+
+    // En el inicio (data-limite) se muestran solo unas pocas fotos, repartidas entre las categorías;
+    // en la página de galería (galeria.js) están todas.
+    const limite = Number(contenedor.dataset.limite) || 3;
 
     const grupos = {};
     conFoto.forEach(producto => {
@@ -82,29 +86,26 @@ async function cargarGaleria() {
       grupos[categoria].push(producto);
     });
 
-    contenedor.innerHTML = '';
-
-    Object.keys(grupos).forEach(categoria => {
-      const tituloCategoria = document.createElement('h3');
-      tituloCategoria.className = 'galeria-categoria-titulo';
-      tituloCategoria.textContent = categoria;
-      contenedor.appendChild(tituloCategoria);
-
-      const subgrid = document.createElement('div');
-      subgrid.className = 'galeria-subgrid';
-
-      grupos[categoria].forEach(producto => {
-        const div = document.createElement('div');
-        div.className = 'galeria-item';
-        div.innerHTML = `
-          <img src="${escapeHtml(producto.imagen)}" alt="${escapeHtml(producto.nombre)}" loading="lazy">
-          <span class="etiqueta">${escapeHtml(producto.nombre)}</span>
-        `;
-        subgrid.appendChild(div);
+    // Una foto de cada categoría por vuelta, hasta llegar al límite
+    const listas = Object.values(grupos);
+    const elegidas = [];
+    for (let vuelta = 0; elegidas.length < limite && vuelta < conFoto.length; vuelta++) {
+      listas.forEach(lista => {
+        if (elegidas.length < limite && lista[vuelta]) elegidas.push(lista[vuelta]);
       });
+    }
 
-      contenedor.appendChild(subgrid);
+    contenedor.innerHTML = '';
+    const previa = document.createElement('div');
+    previa.className = 'galeria-previa';
+    elegidas.forEach((producto, i) => {
+      const figura = document.createElement('figure');
+      figura.setAttribute('data-aos', 'zoom-in');
+      if (i) figura.setAttribute('data-aos-delay', String(i * 100));
+      figura.innerHTML = `<img src="${escapeHtml(producto.imagen)}" alt="${escapeHtml(producto.nombre)}" loading="lazy">`;
+      previa.appendChild(figura);
     });
+    contenedor.appendChild(previa);
   } catch (error) {
     contenedor.innerHTML = '';
   }

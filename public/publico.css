@@ -74,7 +74,7 @@ body.publico .nav-landing a.activo {
 
 body.publico .link-ingresar {
   background: var(--h-crema);
-  color: var(--h-bordo-osc);
+  color: var(--h-texto-acento, var(--h-bordo-osc));
   border: none;
   font-size: .92rem;
   font-weight: 700;
@@ -83,7 +83,7 @@ body.publico .link-ingresar {
 
 body.publico .link-ingresar:hover {
   background: #fff;
-  color: var(--h-bordo-osc);
+  color: var(--h-texto-acento, var(--h-bordo-osc));
 }
 
 body.publico .btn-menu-movil span { background: var(--h-crema); }
@@ -290,14 +290,14 @@ body.publico .seccion-titulo {
   font-size: clamp(2rem, 5vw, 3.4rem);
   line-height: 1;
   letter-spacing: -.025em;
-  color: var(--h-bordo);
+  color: var(--h-acento, var(--h-bordo));
   margin: 0 0 14px;
 }
 
 body.publico .seccion-intro {
   font-size: 1.15rem;
   font-weight: 500;
-  color: #5A4A3C;
+  color: var(--h-suave);
   max-width: 44ch;
   margin-bottom: 36px;
 }
@@ -517,15 +517,15 @@ body.publico .footer-card .footer-marca {
   font-family: 'Fraunces', var(--font-display), Georgia, serif;
   font-weight: 900;
   font-size: 1.15rem;
-  color: var(--h-bordo);
+  color: var(--h-acento, var(--h-bordo));
 }
 
-body.publico .footer-card a { color: var(--h-bordo-osc); }
+body.publico .footer-card a { color: var(--h-texto-acento, var(--h-bordo-osc)); }
 
 body.publico .footer-card .footer-redes { margin: 0; gap: 12px; }
 
 body.publico .footer-card .footer-redes a {
-  color: var(--h-bordo-osc);
+  color: var(--h-texto-acento, var(--h-bordo-osc));
   border: 2px solid var(--h-tinta);
   background: #fff;
   font-size: .88rem;
@@ -699,7 +699,7 @@ body.publico .proceso-titulo {
   font-family: 'Fraunces', var(--font-display), Georgia, serif;
   font-weight: 900;
   font-size: clamp(1.5rem, 3.5vw, 2.1rem);
-  color: var(--h-bordo);
+  color: var(--h-acento, var(--h-bordo));
   max-width: 720px;
   margin: 0 auto 16px;
 }
@@ -713,7 +713,7 @@ body.publico .video-contenedor {
 body.publico .proceso-texto {
   font-size: 1.05rem;
   font-weight: 600;
-  color: #5A4A3C;
+  color: var(--h-suave);
   margin-top: 22px;
 }
 
@@ -726,7 +726,7 @@ body.publico .selector-local-btn {
   font-weight: 800;
   padding: 11px 24px;
   background: #fff;
-  color: var(--h-bordo-osc);
+  color: var(--h-texto-acento, var(--h-bordo-osc));
   border: 2px solid var(--h-tinta);
   box-shadow: 0 3px 0 var(--h-tinta);
 }
@@ -752,7 +752,7 @@ body.publico .menu-comanda-header strong {
   font-family: 'Fraunces', var(--font-display), Georgia, serif;
   font-weight: 900;
   font-size: 1.4rem;
-  color: var(--h-bordo);
+  color: var(--h-acento, var(--h-bordo));
 }
 
 body.publico .menu-comanda-header p { font-weight: 700; color: var(--h-suave); }
@@ -766,7 +766,7 @@ body.publico .menu-categoria-titulo {
 }
 
 body.publico .menu-item .nombre { font-weight: 700; }
-body.publico .menu-item .precio { color: var(--h-bordo-osc); }
+body.publico .menu-item .precio { color: var(--h-texto-acento, var(--h-bordo-osc)); }
 
 /* ---------- Visitanos y contacto ---------- */
 body.publico .local-horario {
@@ -774,7 +774,7 @@ body.publico .local-horario {
   margin-bottom: 0;
   font-size: 1.02rem;
   font-weight: 700;
-  color: var(--h-bordo-osc);
+  color: var(--h-texto-acento, var(--h-bordo-osc));
 }
 
 body.publico .form-contacto {

@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="locales.css">
   <!-- Estilo de las páginas públicas (todo va bajo body.publico; el sistema interno no se toca) -->
   <link rel="stylesheet" href="publico.css">
+  <link rel="stylesheet" href="extras.css">
   <!-- Metadatos: autor, descripción, palabras clave y color del tema -->
   <meta name="author" content="Elias Aguirre">
   <meta name="keywords" content="pizzería, Lanús Oeste, pizza a la piedra, pizza al molde, empanadas caseras, pedido online, Donchichopizza">
@@ -32,29 +33,72 @@
   <meta name="twitter:title" content="Donchichopizza - Pizzería de barrio en Lanús Oeste">
   <meta name="twitter:description" content="Pizzería de barrio en Lanús Oeste desde 2023. Pizza a la piedra y al molde, empanadas caseras. Armá tu pedido online.">
   <meta name="twitter:image" content="https://www.donchichopizza.com.ar/img/fachada.jpg">
+  <script src="tema.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" integrity="sha384-/rJKQnzOkEo+daG0jMjU1IwwY9unxt1NBw3Ef2fmOJ3PW/TfAg2KXVoWwMZQZtw9" crossorigin="anonymous">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" integrity="sha384-n1AULnKdMJlK1oQCLNDL9qZsDgXtH6jRYFCpBtWFc+a9Yve0KSoMn575rk755NJZ" crossorigin="anonymous"></script>
 </head>
 <body class="landing publico">
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-buscar" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-luna" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-idioma" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-campana" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 21a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-arriba" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14 8.5V7a1 1 0 0 1 1-1h2.5V2.5H14.5A4.5 4.5 0 0 0 10 7v1.5H7V12h3v9.5h4V12h3l.5-3.5z" fill="currentColor"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8c0 4 3 7 7 7l1-2-2.5-1-1 1c-1.5-.5-2.5-1.5-3-3l1-1L10 7z" fill="currentColor"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 4l14 16M19 4L5 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-enlace" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-descargar" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-estrella" viewBox="0 0 24 24"><polygon points="12 3 14.7 9 21 9.6 16.2 13.8 17.7 20 12 16.7 6.3 20 7.8 13.8 3 9.6 9.3 9" fill="currentColor"/></symbol>
+    <symbol id="i-ubicacion" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></symbol>
+    <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-enviar" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  </svg>
+
   <a class="saltar-contenido" href="#contenido-principal">Saltar al contenido</a>
 
-  <header class="landing-header">
-    <div class="marca">
-      <img src="img/Logo.png" alt="Don Chicho" class="logo">
-      <span>Donchichopizza</span>
-    </div>
+  <!-- Pantalla de carga: el logo aparece en el centro y se retira sola con CSS (ver extras.css) -->
+  <div class="splash" aria-hidden="true">
+    <img src="img/Logo.png" alt="" width="519" height="349">
+  </div>
 
-    <button type="button" id="btn-menu-movil" class="btn-menu-movil" aria-label="Abrir menú" aria-expanded="false">
+  <header class="landing-header">
+    <a class="marca" href="index.html">
+      <img src="img/Logo.png" alt="Logo de Don Chicho" class="logo" >
+      <span>Donchichopizza</span>
+    </a>
+
+    <button type="button" id="btn-menu-movil" class="btn-menu-movil" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil">
       <span></span><span></span><span></span>
     </button>
 
     <div class="menu-movil" id="menu-movil">
-      <nav class="nav-landing">
-        <a href="index.html" class="activo">Inicio</a>
-        <a href="quienes-somos.html">Quiénes somos</a>
-        <a href="menu.html">Menú</a>
-        <a href="procesos.html">Nuestros procesos</a>
-        <a href="visitanos.html">Visitanos</a>
+      <nav class="nav-landing" aria-label="Navegación principal">
+        <a href="index.html" class="activo" aria-current="page"><span>Inicio</span></a>
+        <a href="quienes-somos.html"><span>Quiénes somos</span></a>
+        <a href="menu.html"><span>Menú</span></a>
+        <a href="procesos.html"><span>Nuestros procesos</span></a>
+        <a href="galeria.html"><span>Galería</span></a>
+        <a href="visitanos.html"><span>Visitanos</span></a>
+        <a href="contacto.html"><span>Contacto</span></a>
+        <details class="nav-mas">
+          <summary><span>Más</span></summary>
+          <div class="nav-mas-lista">
+            <a href="novedades.html"><span>Novedades</span></a>
+            <a href="resenas.html"><span>Reseñas</span></a>
+            <a href="preguntas-frecuentes.html"><span>Preguntas frecuentes</span></a>
+          </div>
+        </details>
       </nav>
-      <a href="login.html" class="link-ingresar">Ingresar</a>
+      <div class="acciones-cabecera">
+        <a class="boton-icono" href="buscar.html" aria-label="Buscar en el sitio" title="Buscar en el sitio"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-buscar"></use></svg></a>
+        <button type="button" class="boton-icono" id="btn-tema" aria-pressed="false" aria-label="Activar modo oscuro" title="Modo claro u oscuro"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-luna"></use></svg></button>
+        <a href="login.html" class="link-ingresar">Ingresar</a>
+      </div>
     </div>
   </header>
 
@@ -105,15 +149,15 @@
   <section class="seccion">
     <h2 class="seccion-titulo">Lo que sale del horno</h2>
     <div class="horno-grid">
-      <div class="horno-card rojo">
+      <div class="horno-card rojo" data-aos="fade-up">
         <h3>Pizza a la piedra</h3>
         <p>Fina, bien cocida, de las de toda la vida.</p>
       </div>
-      <div class="horno-card verde">
+      <div class="horno-card verde" data-aos="fade-up" data-aos-delay="100">
         <h3>Pizza al molde</h3>
         <p>Alta y esponjosa. También mitad y mitad.</p>
       </div>
-      <div class="horno-card ambar">
+      <div class="horno-card ambar" data-aos="fade-up" data-aos-delay="200">
         <h3>Empanadas caseras</h3>
         <p>Hechas en el local, para sumar o llevar solas.</p>
       </div>
@@ -123,7 +167,9 @@
   <section class="seccion" id="galeria">
     <h2 class="seccion-titulo">Un vistazo a lo nuestro</h2>
     <p class="seccion-intro">Así salen de nuestro horno.</p>
-    <div id="galeria-grid"></div>
+    <!-- landing.js pone acá 3 fotos de los productos (data-limite); el resto está en la galería completa -->
+    <div id="galeria-grid" data-limite="3"></div>
+    <p class="seccion-accion"><a href="galeria.html" class="h-btn contorno">Ver galería completa</a></p>
   </section>
 
   <section class="seccion">
@@ -133,6 +179,15 @@
         <p>De la masa al horno, paso a paso. Mirá cómo trabajamos antes de pedir.</p>
       </div>
       <a href="procesos.html" class="h-btn ambar">Ver nuestros procesos</a>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="titulo-dudas">
+    <h2 class="seccion-titulo" id="titulo-dudas">¿Dudas? Te las respondemos</h2>
+    <div class="atajos">
+      <a class="atajo" href="preguntas-frecuentes.html"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-chat"></use></svg><span><strong>Preguntas frecuentes</strong><small>Pedidos, envíos y formas de pago.</small></span></a>
+      <a class="atajo" href="resenas.html"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-estrella"></use></svg><span><strong>Reseñas</strong><small>Contanos cómo te fue.</small></span></a>
+      <a class="atajo" href="contacto.html"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-enviar"></use></svg><span><strong>Contacto</strong><small>Escribinos por WhatsApp o mail.</small></span></a>
     </div>
   </section>
 
@@ -149,15 +204,31 @@
         <a href="https://www.instagram.com/donchichopizza?stkn=dm5ic3ZtcThsNXc0&utm_source=qr" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a>
         <a href="https://www.facebook.com/share/19fgTqmM6d/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook">Facebook</a>
       </div>
+      <!-- Compartir esta página: compartir.js completa los enlaces con la dirección de la página actual -->
+      <div class="footer-redes">
+        <a href="https://wa.me/" data-compartir="whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Compartir por WhatsApp">Compartir por WhatsApp</a>
+        <a href="https://www.facebook.com/sharer/sharer.php" data-compartir="facebook" target="_blank" rel="noopener noreferrer" aria-label="Compartir en Facebook">Compartir en Facebook</a>
+        <button type="button" data-compartir="copiar" aria-label="Copiar el enlace de esta página">Copiar enlace</button>
+      </div>
+      <p id="estado-compartir" class="footer-estado" role="status" aria-live="polite"></p>
       <p class="footer-marca">Donchichopizza · Lanús Oeste, Buenos Aires</p>
       <p>&copy; 2023 Donchichopizza. Todos los derechos reservados.</p>
       <p>Diseñado por <a href="https://www.linkedin.com/in/elias-aguirre-966379240/" target="_blank" rel="noopener">Elias Aguirre</a></p>
     </div>
   </footer>
 
+  <button type="button" id="volver-arriba" class="volver-arriba" hidden aria-label="Volver arriba"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-arriba"></use></svg></button>
+
+
   <script src="animaciones-scroll.js"></script>
   <script src="landing.js"></script>
-  <script src="menu-movil.js"></script>
   <script src="locales.js"></script>
+  <script src="config.js"></script>
+  <script src="menu-movil.js"></script>
+  <script src="analitica.js"></script>
+  <script src="compartir.js"></script>
+  <script src="volver-arriba.js"></script>
+  <script src="animaciones.js"></script>
+  <script src="chatbot.js"></script>
 </body>
 </html>

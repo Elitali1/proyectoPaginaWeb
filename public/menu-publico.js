@@ -9,6 +9,8 @@
   const subtitulo = document.getElementById('menu-sub');
   if (!lista || !selector || !acciones) return; // otra página
 
+  let localActual = null; // local y productos que se ven en pantalla: es lo que se baja en el PDF
+  let productosActuales = [];
   let pedidoVigente = 0; // si el cliente toca varios locales rápido, solo se pinta la última respuesta
 
   function formatearPrecio(numero) {
@@ -48,6 +50,25 @@
     acciones.classList.remove('oculto');
   }
 
+  // Botón "Descargar el menú en PDF": arma el archivo en el momento con los precios que se ven en pantalla
+  function pintarBotonDescarga() {
+    const contenedor = document.getElementById('menu-descarga');
+    if (!contenedor) return;
+    contenedor.textContent = '';
+    contenedor.hidden = true;
+    if (!localActual || !productosActuales.length || typeof window.descargarMenuPdf !== 'function') return;
+    const boton = document.createElement('button');
+    boton.type = 'button';
+    boton.id = 'btn-descargar-menu';
+    boton.className = 'h-btn contorno';
+    boton.innerHTML = '<svg class="icono" aria-hidden="true" focusable="false"><use href="#i-descargar"></use></svg><span>Descargar el menú en PDF</span>';
+    boton.addEventListener('click', () => {
+      window.descargarMenuPdf({ local: localActual.nombre, direccion: localActual.direccion, productos: productosActuales });
+    });
+    contenedor.appendChild(boton);
+    contenedor.hidden = false;
+  }
+
   function pintarMenu(productos) {
     const grupos = {};
     productos.forEach(p => {
@@ -80,6 +101,9 @@
 
   async function mostrarLocal(sucursal) {
     const miPedido = ++pedidoVigente;
+    localActual = sucursal;
+    productosActuales = [];
+    pintarBotonDescarga(); // oculta el botón del local anterior mientras carga el nuevo
 
     selector.querySelectorAll('.selector-local-btn').forEach(b => {
       b.setAttribute('aria-pressed', String(Number(b.dataset.id) === sucursal.id));
@@ -100,7 +124,9 @@
         mensaje('Este local todavía no cargó su menú. Escribinos por WhatsApp para consultarlo.', 'menu-loading');
         return;
       }
+      productosActuales = productos;
       pintarMenu(productos);
+      pintarBotonDescarga();
     } catch (e) {
       if (miPedido !== pedidoVigente) return;
       mensaje('No pudimos cargar el menú de este local. Probá de nuevo en un rato.', 'menu-error');
