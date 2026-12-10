@@ -286,7 +286,7 @@ body.publico .nav-mas-lista a { padding: 12px 14px; border-bottom: none; }
 .atajo small { display: block; font-size: .9rem; color: var(--h-suave); font-weight: 600; }
 
 /* ---------- Quiénes somos / procesos ---------- */
-.historia-foto { margin: 0; }
+.historia-foto { margin: 0; aspect-ratio: auto; }
 .historia-foto img { width: 100%; height: auto; display: block; }
 .historia-foto figcaption { margin-top: 10px; font-size: .9rem; color: var(--h-suave); font-weight: 600; }
 

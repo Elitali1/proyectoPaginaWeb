@@ -4,9 +4,9 @@
  * Este archivo se carga en el <head>, SIN defer, a propósito: tiene que correr antes de que el navegador
  * pinte la página. Si corriera al final, la persona vería un destello claro antes de pasar a oscuro.
  *
- * - Tema: por defecto se respeta la preferencia del sistema (prefers-color-scheme). Si la persona toca
- *   el botón, su elección queda en localStorage y manda sobre la del sistema. El CSS lee el atributo
- *   data-tema ("claro" u "oscuro") que se pone en <html>.
+ * - Tema: SIEMPRE arranca en claro, sin importar la preferencia del sistema. Si la persona toca el botón,
+ *   su elección se recuerda mientras navega (sessionStorage), pero al volver otro día arranca en claro
+ *   de nuevo. El CSS lee el atributo data-tema ("claro" u "oscuro") que se pone en <html>.
  * - Splash: se muestra una sola vez por pestaña (sessionStorage). Las siguientes veces que se vuelve
  *   al inicio, <html> recibe la clase "sin-splash" y el CSS lo oculta.
  */
@@ -16,7 +16,6 @@
   var CLAVE_TEMA = 'dcp_tema';
   var CLAVE_SPLASH = 'dcp_splash_visto';
   var raiz = document.documentElement;
-  var sistemaOscuro = window.matchMedia('(prefers-color-scheme: dark)');
 
   // localStorage puede fallar (modo privado, cookies bloqueadas): siempre dentro de try/catch
   function leer(almacen, clave) {
@@ -27,9 +26,8 @@
   }
 
   function temaInicial() {
-    var guardado = leer('localStorage', CLAVE_TEMA);
-    if (guardado === 'claro' || guardado === 'oscuro') return guardado;
-    return sistemaOscuro.matches ? 'oscuro' : 'claro';
+    var guardado = leer('sessionStorage', CLAVE_TEMA);
+    return guardado === 'oscuro' ? 'oscuro' : 'claro';
   }
 
   function aplicar(tema) {
@@ -60,14 +58,9 @@
     if (boton) {
       boton.addEventListener('click', function () {
         var nuevo = raiz.getAttribute('data-tema') === 'oscuro' ? 'claro' : 'oscuro';
-        escribir('localStorage', CLAVE_TEMA, nuevo);
+        escribir('sessionStorage', CLAVE_TEMA, nuevo);
         aplicar(nuevo);
       });
     }
-
-    // Si el sistema cambia de tema y la persona nunca eligió, se acompaña el cambio
-    sistemaOscuro.addEventListener('change', function (evento) {
-      if (!leer('localStorage', CLAVE_TEMA)) aplicar(evento.matches ? 'oscuro' : 'claro');
-    });
   });
 })();
